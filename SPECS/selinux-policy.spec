@@ -20,7 +20,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.13.1
-Release: 192%{?dist}.3
+Release: 192%{?dist}.4
 License: GPLv2+
 Group: System Environment/Base
 Source: serefpolicy-%{version}.tgz
@@ -656,6 +656,10 @@ fi
 %endif
 
 %changelog
+* Thu Jun 07 2018 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-192.4
+- Allow certmonger to sends emails
+Resolves: rhbz#1588363
+
 * Wed Mar 28 2018 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-192.3
 - Allow snapperd_t domain to unmount fs_t filesystems
 Resolves: rhbz#1561424
