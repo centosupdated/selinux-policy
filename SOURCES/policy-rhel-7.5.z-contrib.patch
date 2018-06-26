@@ -1,3 +1,18 @@
+diff --git a/certmonger.te b/certmonger.te
+index 0585431e14..26d4e132ce 100644
+--- a/certmonger.te
++++ b/certmonger.te
+@@ -136,6 +136,10 @@ optional_policy(`
+     kerberos_filetrans_named_content(certmonger_t)
+ ')
+ 
++optional_policy(`
++    mta_send_mail(certmonger_t)
++')
++
+ optional_policy(`
+ 	pcscd_read_pid_files(certmonger_t)
+ 	pcscd_stream_connect(certmonger_t)
 diff --git a/snapper.te b/snapper.te
 index faf4fc9fca..fda6e0b289 100644
 --- a/snapper.te
