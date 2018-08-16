@@ -20,7 +20,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.13.1
-Release: 192%{?dist}.4
+Release: 192%{?dist}.6
 License: GPLv2+
 Group: System Environment/Base
 Source: serefpolicy-%{version}.tgz
@@ -656,6 +656,14 @@ fi
 %endif
 
 %changelog
+* Tue Jul 31 2018 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-192.6
+- Allow virtlogd_t domain to chat via dbus with systemd_logind
+Resolves: rhbz#1593740
+
+* Fri Jun 29 2018 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-192.5
+- Allow virtlogd_t domain to write inhibit systemd pipes.
+Resolves: rhbz#1596730
+
 * Thu Jun 07 2018 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-192.4
 - Allow certmonger to sends emails
 Resolves: rhbz#1588363

@@ -48,3 +48,19 @@ index faf4fc9fca..fda6e0b289 100644
  
  storage_raw_read_fixed_disk(snapperd_t)
  
+diff --git a/virt.te b/virt.te
+index d4245b7168..51a9cd851d 100644
+--- a/virt.te
++++ b/virt.te
+@@ -766,6 +766,11 @@ optional_policy(`
+     dbus_system_bus_client(virtlogd_t)
+ ')
+ 
++optional_policy(`
++    systemd_write_inhibit_pipes(virtlogd_t)
++    systemd_dbus_chat_logind(virtlogd_t)
++')
++
+ ########################################
+ #
+ # virtual domains common policy
