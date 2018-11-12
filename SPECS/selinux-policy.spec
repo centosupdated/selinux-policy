@@ -20,12 +20,14 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.13.1
-Release: 229%{?dist}
+Release: 229%{?dist}.5
 License: GPLv2+
 Group: System Environment/Base
 Source: serefpolicy-%{version}.tgz
 patch0: policy-rhel-7.6-base.patch
+patch3: policy-rhel-7.6.z-base.patch
 patch1: policy-rhel-7.6-contrib.patch
+patch2: policy-rhel-7.6.z-contrib.patch
 Source1: modules-targeted-base.conf
 Source31: modules-targeted-contrib.conf
 Source2: booleans-targeted.conf
@@ -274,9 +276,6 @@ fi; \
 
 %define preInstall() \
 if [ $1 -ne 1 ] && [ -s /etc/selinux/config ]; then \
-     if [ -d %{_sysconfdir}/selinux/%1/active/modules/100/ganesha ]; then \
-       %{_sbindir}/semodule -n -d ganesha; \
-     fi; \
      . %{_sysconfdir}/selinux/config; \
      FILE_CONTEXT=%{_sysconfdir}/selinux/%1/contexts/files/file_contexts; \
      if [ "${SELINUXTYPE}" = %1 -a -f ${FILE_CONTEXT} ]; then \
@@ -343,9 +342,11 @@ Based off of reference policy: Checked out revision  2.20091117
 %prep 
 %setup -n serefpolicy-contrib-%{version} -q -b 29
 %patch1 -p1
+%patch2 -p1
 contrib_path=`pwd`
 %setup -n serefpolicy-%{version} -q
 %patch0 -p1
+%patch3 -p1
 refpolicy_path=`pwd`
 cp $contrib_path/* $refpolicy_path/policy/modules/contrib
 rm -rf $refpolicy_path/policy/modules/contrib/kubernetes.*
@@ -656,6 +657,26 @@ fi
 %endif
 
 %changelog
+* Fri Oct 12 2018 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-229.5
+- Remove disabling ganesha module in pre install phase of installation new selinux-policy package where ganesha is again standalone module
+Resolves: rhbz#1638257
+
+* Thu Oct 11 2018 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-229.4
+- Allow staff_t userdomain and confined_admindomain attribute to allow use generic ptys because of new sudo feature 'io logging'
+Resolves: rhbz#1638427
+
+* Thu Oct 11 2018 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-229.3
+- Run ganesha as ganesha_t domain again, revert changes where ganesha is running as nfsd_t
+Resolves: rhbz#1638257
+
+* Wed Oct 10 2018 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-229.2
+- Fix missing patch in spec file
+Resolves: rhbz#1635704
+
+* Fri Oct 05 2018 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-229.1
+- Allow cinder_volume_t domain to dbus chat with systemd_logind_t domain
+Resolves: rhbz#1635704
+
 * Wed Sep 26 2018 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-229
 - Allow neutron domain to read/write /var/run/utmp
 Resolves: rhbz#1630318
