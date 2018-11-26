@@ -20,7 +20,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.13.1
-Release: 229%{?dist}.5
+Release: 229%{?dist}.6
 License: GPLv2+
 Group: System Environment/Base
 Source: serefpolicy-%{version}.tgz
@@ -657,6 +657,12 @@ fi
 %endif
 
 %changelog
+* Fri Nov 02 2018 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-229.6
+- Allow nova_t domain to use pam
+Resolves: rhbz:#1645270
+- sysstat: grant sysstat_t the search_dir_perms set
+Resolves: rhbz#1645271
+
 * Fri Oct 12 2018 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-229.5
 - Remove disabling ganesha module in pre install phase of installation new selinux-policy package where ganesha is again standalone module
 Resolves: rhbz#1638257

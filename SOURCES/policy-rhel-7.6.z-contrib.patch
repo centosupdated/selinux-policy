@@ -358,6 +358,27 @@ index 7804cbaf4..2bcedd014 100644
      rpc_domtrans_rpcd(glusterd_t)
      rpc_manage_nfs_state_data(glusterd_t)
  	rpc_manage_nfs_state_data_dir(glusterd_t)
+diff --git a/nova.te b/nova.te
+index 2259a5192..af8dd5527 100644
+--- a/nova.te
++++ b/nova.te
+@@ -124,6 +124,7 @@ corenet_sendrecv_dns_server_packets(nova_domain)
+ corenet_sendrecv_dhcpd_server_packets(nova_domain)
+ 
+ auth_use_nsswitch(nova_t)
++auth_use_pam(nova_t)
+ auth_read_passwd(nova_domain)
+ 
+ dev_read_sysfs(nova_domain)
+@@ -132,7 +133,7 @@ dev_read_rand(nova_domain)
+ 
+ fs_getattr_all_fs(nova_domain)
+ 
+-init_read_utmp(nova_domain)
++init_rw_utmp(nova_domain)
+ 
+ libs_exec_ldconfig(nova_domain)
+ 
 diff --git a/rhcs.te b/rhcs.te
 index 0e8b031bb..c029ccd71 100644
 --- a/rhcs.te
@@ -490,3 +511,15 @@ index f4df4fda2..f585a7fb5 100644
  optional_policy(`
  	mount_exec(nfsd_t)
  	mount_manage_pid_files(nfsd_t)
+diff --git a/sysstat.te b/sysstat.te
+index a2690e315..efb2f855c 100644
+--- a/sysstat.te
++++ b/sysstat.te
+@@ -44,6 +44,7 @@ dev_read_urand(sysstat_t)
+ 
+ files_search_var(sysstat_t)
+ files_read_etc_runtime_files(sysstat_t)
++files_search_all_mountpoints(sysstat_t)
+ 
+ fs_getattr_all_fs(sysstat_t)
+ fs_list_inotifyfs(sysstat_t)
