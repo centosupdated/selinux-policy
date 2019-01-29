@@ -10,6 +10,53 @@ index b6debf340..329eb3922 100644
  	allow $1_sudo_t $3:key search;
  
  	# Enter this derived domain from the user domain
+diff --git a/policy/modules/kernel/domain.if b/policy/modules/kernel/domain.if
+index 5fa83a2fb..34fd0b0f1 100644
+--- a/policy/modules/kernel/domain.if
++++ b/policy/modules/kernel/domain.if
+@@ -602,6 +602,42 @@ interface(`domain_search_all_domains_state',`
+ 	allow $1 domain:dir search_dir_perms;
+ ')
+ 
++########################################
++## <summary>
++##	Allow read and write  of process kernel keyrings
++## </summary>
++## <param name="domain">
++##	<summary>
++##	Domain to dontaudit.
++##	</summary>
++## </param>
++#
++interface(`domain_rw_all_domains_keyrings',`
++	gen_require(`
++		attribute domain;
++	')
++
++	allow $1 domain:key { read write};
++')
++
++########################################
++## <summary>
++##	Allow manage of process kernel keyrings
++## </summary>
++## <param name="domain">
++##	<summary>
++##	Domain to dontaudit.
++##	</summary>
++## </param>
++#
++interface(`domain_manage_all_domains_keyrings',`
++	gen_require(`
++		attribute domain;
++	')
++
++	allow $1 domain:key manage_key_perms;
++')
++
+ ########################################
+ ## <summary>
+ ##	Do not audit attempts to search the process
 diff --git a/policy/modules/roles/staff.te b/policy/modules/roles/staff.te
 index c03a52c04..8569b19db 100644
 --- a/policy/modules/roles/staff.te

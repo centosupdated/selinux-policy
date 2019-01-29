@@ -20,7 +20,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.13.1
-Release: 229%{?dist}.6
+Release: 229%{?dist}.9
 License: GPLv2+
 Group: System Environment/Base
 Source: serefpolicy-%{version}.tgz
@@ -657,6 +657,22 @@ fi
 %endif
 
 %changelog
+* Thu Jan 17 2019 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-229.9
+- Allow gssd_t domain to manage kernel keyrings of every domain.
+Resolves: rhbz#1665815
+- Add new interface domain_manage_all_domains_keyrings()
+Resolves: rhbz#1665815
+
+* Mon Jan 14 2019 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-229.8
+- Add interface domain_rw_all_domains_keyrings()
+Resolves: rhbz#1665815
+- Allow gssd_t domain to read/write kernel keyrings of every domain.
+Resolves: rhbz#1665815
+
+* Thu Dec 20 2018 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-229.7
+- Update snapperd policy to allow snapperd manage all non security dirs.
+Resolves: rhbz#1661158
+
 * Fri Nov 02 2018 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-229.6
 - Allow nova_t domain to use pam
 Resolves: rhbz:#1645270
