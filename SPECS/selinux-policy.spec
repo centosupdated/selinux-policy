@@ -20,7 +20,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.13.1
-Release: 229%{?dist}.9
+Release: 229%{?dist}.12
 License: GPLv2+
 Group: System Environment/Base
 Source: serefpolicy-%{version}.tgz
@@ -657,6 +657,18 @@ fi
 %endif
 
 %changelog
+* Tue Apr 09 2019 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-229.12
+- Allow modemmanager_t domain to write to raw_ip file labeled as sysfs_t
+Resolves: rhbz#1697868
+
+* Tue Mar 26 2019 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-229.11
+- Update nagios_run_sudo boolean with few allow rules related to accessing sssd
+Resolves: rhbz#1692893
+
+* Wed Mar 13 2019 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-229.10
+- Allow sudodomains to write to systemd_logind_sessions_t pipes.
+Resolves: rhbz#1688224
+
 * Thu Jan 17 2019 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-229.9
 - Allow gssd_t domain to manage kernel keyrings of every domain.
 Resolves: rhbz#1665815
