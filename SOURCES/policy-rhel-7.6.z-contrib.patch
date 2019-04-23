@@ -358,6 +358,65 @@ index 7804cbaf4..2bcedd014 100644
      rpc_domtrans_rpcd(glusterd_t)
      rpc_manage_nfs_state_data(glusterd_t)
  	rpc_manage_nfs_state_data_dir(glusterd_t)
+diff --git a/modemmanager.te b/modemmanager.te
+index 5a177cd5a..c7fd00ea0 100644
+--- a/modemmanager.te
++++ b/modemmanager.te
+@@ -29,7 +29,7 @@ kernel_read_system_state(modemmanager_t)
+ 
+ corecmd_exec_bin(modemmanager_t)
+ 
+-dev_read_sysfs(modemmanager_t)
++dev_rw_sysfs(modemmanager_t)
+ dev_read_urand(modemmanager_t)
+ dev_rw_modem(modemmanager_t)
+ 
+diff --git a/nagios.te b/nagios.te
+index a5e1cfda8..4141c6374 100644
+--- a/nagios.te
++++ b/nagios.te
+@@ -217,6 +217,9 @@ tunable_policy(`nagios_run_sudo',`
+ 
+     selinux_compute_access_vector(nagios_t)
+ 
++    systemd_write_inherited_logind_sessions_pipes(nagios_t)
++    systemd_dbus_chat_logind(nagios_t)
++
+     logging_send_audit_msgs(nagios_t)
+ ')
+ 
+@@ -365,6 +368,9 @@ tunable_policy(`nagios_run_sudo',`
+ 
+     selinux_compute_access_vector(nrpe_t)
+ 
++    systemd_write_inherited_logind_sessions_pipes(nrpe_t)
++    systemd_dbus_chat_logind(nrpe_t)
++
+     logging_send_audit_msgs(nrpe_t)
+ ')
+ 
+@@ -375,6 +381,13 @@ optional_policy(`
+     ')
+ ')
+ 
++optional_policy(`
++    tunable_policy(`nagios_run_sudo',`
++        sssd_read_config(nrpe_t)
++        sssd_manage_lib_files(nrpe_t)
++        sssd_read_pid_files(nrpe_t)
++    ')
++')
+ 
+ tunable_policy(`nagios_use_nfs',`
+ 	fs_manage_nfs_files(nrpe_t)
+@@ -616,3 +629,7 @@ optional_policy(`
+ optional_policy(`
+ 	unconfined_domain(nagios_unconfined_plugin_t)
+ ')
++
++optional_policy(`
++    systemd_dbus_chat_logind(nagios_unconfined_plugin_t)
++')
 diff --git a/nova.te b/nova.te
 index 2259a5192..af8dd5527 100644
 --- a/nova.te
