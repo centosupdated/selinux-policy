@@ -1,0 +1,4 @@
+260c8b8f890ddf2aba881acc0650cc3b5b0252d1 SOURCES/config.tgz
+50557975e85ec90a1fd8c6ae52acfe8ccf889df2 SOURCES/container-selinux.tgz
+313c2620496fcda3cb2074b1afd8c23d2f9e95df SOURCES/selinux-policy-cdf17d1.tar.gz
+c8f09587ad2da0bcab0b137bb1a5d23ee639a16d SOURCES/selinux-policy-contrib-fa9efd6.tar.gz
