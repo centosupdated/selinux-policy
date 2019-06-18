@@ -1,6 +1,6 @@
 # github repo with selinux-policy base sources
 %global git0 https://github.com/fedora-selinux/selinux-policy
-%global commit0 cdf17d1b5ecc23116afce37c956f1d24dedde450
+%global commit0 49222dd20c1712a7a9aba791f0627025845a24c3
 %global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
 
 # github repo with selinux-policy contrib sources
@@ -29,7 +29,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.14.1
-Release: 61%{?dist}
+Release: 61%{?dist}.1
 License: GPLv2+
 Group: System Environment/Base
 Source: %{git0}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
@@ -719,6 +719,10 @@ exit 0
 %endif
 
 %changelog
+* Fri May 10 2019 Lukas Vrabec <lvrabec@redhat.com> - 3.14.1-61.1
+- Allow unconfined users to use smc unlabeled sockets
+Resolves: rhbz#1708098
+
 * Fri Feb 22 2019 Lukas Vrabec <lvrabec@redhat.com> - 3.14.1-61
 - Add dac_override capability for sbd_t SELinux domain
 Resolves: rhbz#1677325
