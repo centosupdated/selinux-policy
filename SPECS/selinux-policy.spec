@@ -5,7 +5,7 @@
 
 # github repo with selinux-policy contrib sources
 %global git1 https://github.com/fedora-selinux/selinux-policy-contrib
-%global commit1 fa9efd61556c11837d9a13c662b3fd8760e2e39c
+%global commit1 a81a28a49561ca0890dfb4b79aff47fe2b2568b7
 %global shortcommit1 %(c=%{commit1}; echo ${c:0:7})
 
 %define distro redhat
@@ -29,7 +29,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.14.1
-Release: 61%{?dist}.1
+Release: 61%{?dist}.2
 License: GPLv2+
 Group: System Environment/Base
 Source: %{git0}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
@@ -719,6 +719,10 @@ exit 0
 %endif
 
 %changelog
+* Mon Aug 05 2019 Lukas Vrabec <lvrabec@redhat.com> - 3.14.1-61.2
+- Allow sbd_t domain to use nsswitch
+Resolves: rhbz#1733905
+
 * Fri May 10 2019 Lukas Vrabec <lvrabec@redhat.com> - 3.14.1-61.1
 - Allow unconfined users to use smc unlabeled sockets
 Resolves: rhbz#1708098
