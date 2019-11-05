@@ -1,4 +1,3 @@
-SOURCES/config.tgz
 SOURCES/container-selinux.tgz
-SOURCES/selinux-policy-49222dd.tar.gz
-SOURCES/selinux-policy-contrib-a81a28a.tar.gz
+SOURCES/selinux-policy-9c02e99.tar.gz
+SOURCES/selinux-policy-contrib-c8ebb9f.tar.gz
