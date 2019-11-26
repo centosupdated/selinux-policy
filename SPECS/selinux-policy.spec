@@ -20,7 +20,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.13.1
-Release: 252%{?dist}.1
+Release: 252%{?dist}.6
 License: GPLv2+
 Group: System Environment/Base
 Source: serefpolicy-%{version}.tgz
@@ -655,6 +655,26 @@ fi
 %endif
 
 %changelog
+* Wed Nov 06 2019 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-252.6
+- Dontaudit tmpreaper_t getting attributes from sysctl_type files
+Resolves: rhbz#1766095
+
+* Thu Oct 31 2019 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-252.5
+- Allow tmpreaper_t domain to getattr files labeled as mtrr_device_t
+Resolves: rhbz#1766095
+
+* Wed Oct 30 2019 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-252.4
+- Allow tmpwatch process labeled as tmpreaper_t domain to execute fuser command.
+Resolves: rhbz#1766095
+
+* Wed Oct 30 2019 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-252.3
+- Update tmpreaper_t policy due to fuser command
+Resolves: rhbz#1766095
+
+* Mon Oct 28 2019 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-252.2
+- Allow tmpreaper_t domain to read all domains state
+Resolves: rhbz#1766095
+
 * Wed Jul 10 2019 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-252.1
 - Allow sbd_t domain to use nsswitch
 Resolves: rhbz#1728593
