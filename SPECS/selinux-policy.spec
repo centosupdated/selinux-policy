@@ -20,7 +20,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.13.1
-Release: 229%{?dist}.15
+Release: 229%{?dist}.17
 License: GPLv2+
 Group: System Environment/Base
 Source: serefpolicy-%{version}.tgz
@@ -28,6 +28,7 @@ patch0: policy-rhel-7.6-base.patch
 patch3: policy-rhel-7.6.z-base.patch
 patch1: policy-rhel-7.6-contrib.patch
 patch2: policy-rhel-7.6.z-contrib.patch
+patch4: 0001-Label-usr-lib64-libcuda.so.XX.XX-library-as-textrel_.patch
 Source1: modules-targeted-base.conf
 Source31: modules-targeted-contrib.conf
 Source2: booleans-targeted.conf
@@ -347,6 +348,7 @@ contrib_path=`pwd`
 %setup -n serefpolicy-%{version} -q
 %patch0 -p1
 %patch3 -p1
+%patch4 -p1
 refpolicy_path=`pwd`
 cp $contrib_path/* $refpolicy_path/policy/modules/contrib
 rm -rf $refpolicy_path/policy/modules/contrib/kubernetes.*
@@ -657,6 +659,14 @@ fi
 %endif
 
 %changelog
+* Wed Oct 31 2019 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-229.17
+- Bump release because of issue with probre build candidate tags
+Resolves: rhbz#1636197
+
+* Tue Aug 20 2019 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-229.16
+Label /usr/lib64/libcuda.so.XX.XX library as textrel_shlib_t.
+Resolves: rhbz#1636197
+
 * Wed Jul 10 2019 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-229.15
 - Allow sbd_t domain to use nsswitch
 Resolves: rhbz#1728592
