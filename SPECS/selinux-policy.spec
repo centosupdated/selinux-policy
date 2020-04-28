@@ -1,11 +1,11 @@
 # github repo with selinux-policy base sources
 %global git0 https://github.com/fedora-selinux/selinux-policy
-%global commit0 c49d4791b610a9a3ce8a0a2a015817a9f1724be8
+%global commit0 f9bc2a968b1527e2f2edeaa2551d86fd1bf771d7
 %global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
 
 # github repo with selinux-policy contrib sources
 %global git1 https://github.com/fedora-selinux/selinux-policy-contrib
-%global commit1 c5d8ceee7fe06f305aff364df091ad77cfad7086
+%global commit1 9544da116dfcea27acf7dba8b91e9ffe01520eca
 %global shortcommit1 %(c=%{commit1}; echo ${c:0:7})
 
 %define distro redhat
@@ -29,7 +29,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.14.3
-Release: 41%{?dist}
+Release: 41%{?dist}.2
 License: GPLv2+
 Source: %{git0}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
 Source29: %{git1}/archive/%{commit1}/%{name}-contrib-%{shortcommit1}.tar.gz
@@ -715,6 +715,17 @@ exit 0
 %endif
 
 %changelog
+* Thu Apr 16 2020 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-41.2
+- Allow glusterd synchronize between master and slave
+Resolves: rhbz#1824662
+
+* Mon Apr 13 2020 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-41.1
+- Allow ssh-keygen create file in /var/lib/glusterd
+Resolves: rhbz#1821759
+- Update ctdbd_manage_lib_files() to also allow mmap ctdbd_var_lib_t files
+Resolves: rhbz#1821226
+- Remove container interface calling by named_filetrans_domain.
+
 * Mon Mar 16 2020 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-41
 - Allow NetworkManager read its unit files and manage services
 - Mark nm-cloud-setup systemd units as NetworkManager_unit_file_t
