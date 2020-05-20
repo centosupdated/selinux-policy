@@ -14209,7 +14209,7 @@ index 32e8265c2..ffebaf512 100644
 +    roleattribute $2 chronyc_roles;
  ')
 diff --git a/chronyd.te b/chronyd.te
-index e5b621c29..1870a5c3d 100644
+index e5b621c29..13fff22f4 100644
 --- a/chronyd.te
 +++ b/chronyd.te
 @@ -5,6 +5,9 @@ policy_module(chronyd, 1.2.0)
@@ -14287,7 +14287,7 @@ index e5b621c29..1870a5c3d 100644
  
  corenet_all_recvfrom_unlabeled(chronyd_t)
  corenet_all_recvfrom_netlabel(chronyd_t)
-@@ -76,18 +106,86 @@ corenet_sendrecv_chronyd_server_packets(chronyd_t)
+@@ -76,18 +106,87 @@ corenet_sendrecv_chronyd_server_packets(chronyd_t)
  corenet_udp_bind_chronyd_port(chronyd_t)
  corenet_udp_sendrecv_chronyd_port(chronyd_t)
  
@@ -14302,6 +14302,7 @@ index e5b621c29..1870a5c3d 100644
  auth_use_nsswitch(chronyd_t)
  
 +corecmd_exec_bin(chronyd_t)
++corecmd_exec_shell(chronyd_t)
 +
  logging_send_syslog_msg(chronyd_t)
  
@@ -41465,10 +41466,10 @@ index 000000000..e86db5418
 +')
 diff --git a/ipmievd.te b/ipmievd.te
 new file mode 100644
-index 000000000..d36f842c6
+index 000000000..272487e09
 --- /dev/null
 +++ b/ipmievd.te
-@@ -0,0 +1,54 @@
+@@ -0,0 +1,55 @@
 +policy_module(ipmievd, 1.0.0)
 +
 +########################################
@@ -41513,6 +41514,7 @@ index 000000000..d36f842c6
 +dev_manage_ipmi_dev(ipmievd_t)
 +dev_filetrans_ipmi(ipmievd_t)
 +dev_read_sysfs(ipmievd_t)
++dev_rw_watchdog(ipmievd_t)
 +
 +files_read_kernel_modules(ipmievd_t)
 +files_map_kernel_modules(ipmievd_t)
@@ -71734,10 +71736,10 @@ index 000000000..fa4cfaa88
 Binary files /dev/null and b/pcp.pp differ
 diff --git a/pcp.te b/pcp.te
 new file mode 100644
-index 000000000..89c3f11d8
+index 000000000..ba4aa4769
 --- /dev/null
 +++ b/pcp.te
-@@ -0,0 +1,316 @@
+@@ -0,0 +1,318 @@
 +policy_module(pcp, 1.0.0)
 +
 +########################################
@@ -71992,6 +71994,8 @@ index 000000000..89c3f11d8
 +allow pcp_pmie_t self:unix_dgram_socket { create_socket_perms sendto };
 +
 +allow pcp_pmie_t pcp_pmcd_t:unix_stream_socket connectto;
++
++allow pcp_pmie_t pcp_pmcd_t:process signal;
 +
 +kernel_read_system_state(pcp_pmie_t)
 +
@@ -100941,10 +100945,10 @@ index 000000000..7a058a82a
 +')
 diff --git a/sbd.te b/sbd.te
 new file mode 100644
-index 000000000..0fcb50035
+index 000000000..5aea5cbe1
 --- /dev/null
 +++ b/sbd.te
-@@ -0,0 +1,70 @@
+@@ -0,0 +1,71 @@
 +policy_module(sbd, 1.0.0)
 +
 +########################################
@@ -101013,6 +101017,7 @@ index 000000000..0fcb50035
 +optional_policy(`
 +    rhcs_rw_cluster_tmpfs(sbd_t)
 +    rhcs_stream_connect_cluster(sbd_t)
++    rhcs_signull_cluster(sbd_t)
 +
 +')
 diff --git a/sblim.fc b/sblim.fc
@@ -112148,10 +112153,10 @@ index 000000000..80e71067a
 +	udev_domtrans(tlp_t)
 +')
 diff --git a/tmpreaper.te b/tmpreaper.te
-index 585a77f95..a00757adc 100644
+index 585a77f95..0aca5b5fb 100644
 --- a/tmpreaper.te
 +++ b/tmpreaper.te
-@@ -5,9 +5,35 @@ policy_module(tmpreaper, 1.7.1)
+@@ -5,37 +5,74 @@ policy_module(tmpreaper, 1.7.1)
  # Declarations
  #
  
@@ -112187,16 +112192,31 @@ index 585a77f95..a00757adc 100644
  
  ########################################
  #
-@@ -19,6 +45,7 @@ allow tmpreaper_t self:fifo_file rw_fifo_file_perms;
+ # Local Policy
+ #
+ 
+-allow tmpreaper_t self:capability { dac_override dac_read_search fowner };
++allow tmpreaper_t self:capability { dac_override dac_read_search fowner sys_ptrace };
+ allow tmpreaper_t self:fifo_file rw_fifo_file_perms;
  
  kernel_list_unlabeled(tmpreaper_t)
  kernel_read_system_state(tmpreaper_t)
++kernel_read_network_state(tmpreaper_t)
 +kernel_delete_unlabeled(tmpreaper_t)
++kernel_dontaudit_getattr_all_sysctls(tmpreaper_t)
  
  dev_read_urand(tmpreaper_t)
++dev_getattr_all_chr_files(tmpreaper_t)
++dev_getattr_all_blk_files(tmpreaper_t)
++dev_getattr_mtrr_dev(tmpreaper_t)
  
-@@ -27,15 +54,16 @@ corecmd_exec_shell(tmpreaper_t)
+ corecmd_exec_bin(tmpreaper_t)
+ corecmd_exec_shell(tmpreaper_t)
  
++domain_read_all_domains_state(tmpreaper_t)
++domain_getattr_all_sockets(tmpreaper_t)
++domain_getattr_all_pipes(tmpreaper_t)
++
  fs_getattr_xattr_fs(tmpreaper_t)
  fs_list_all(tmpreaper_t)
 +fs_setattr_tmpfs_dirs(tmpreaper_t)
@@ -112217,7 +112237,7 @@ index 585a77f95..a00757adc 100644
  mls_file_read_all_levels(tmpreaper_t)
  mls_file_write_all_levels(tmpreaper_t)
  
-@@ -45,7 +73,6 @@ init_use_inherited_script_ptys(tmpreaper_t)
+@@ -45,7 +82,6 @@ init_use_inherited_script_ptys(tmpreaper_t)
  
  logging_send_syslog_msg(tmpreaper_t)
  
@@ -112225,7 +112245,7 @@ index 585a77f95..a00757adc 100644
  miscfiles_delete_man_pages(tmpreaper_t)
  
  ifdef(`distro_debian',`
-@@ -53,10 +80,33 @@ ifdef(`distro_debian',`
+@@ -53,10 +89,33 @@ ifdef(`distro_debian',`
  ')
  
  ifdef(`distro_redhat',`
@@ -112260,7 +112280,7 @@ index 585a77f95..a00757adc 100644
  ')
  
  optional_policy(`
-@@ -64,6 +114,7 @@ optional_policy(`
+@@ -64,6 +123,7 @@ optional_policy(`
  ')
  
  optional_policy(`
@@ -112268,7 +112288,7 @@ index 585a77f95..a00757adc 100644
  	apache_list_cache(tmpreaper_t)
  	apache_delete_cache_dirs(tmpreaper_t)
  	apache_delete_cache_files(tmpreaper_t)
-@@ -79,7 +130,19 @@ optional_policy(`
+@@ -79,7 +139,19 @@ optional_policy(`
  ')
  
  optional_policy(`
@@ -112289,7 +112309,7 @@ index 585a77f95..a00757adc 100644
  ')
  
  optional_policy(`
-@@ -89,3 +152,8 @@ optional_policy(`
+@@ -89,3 +161,8 @@ optional_policy(`
  optional_policy(`
  	rpm_manage_cache(tmpreaper_t)
  ')

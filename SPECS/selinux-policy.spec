@@ -20,12 +20,12 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.13.1
-Release: 259%{?dist}
+Release: 267%{?dist}
 License: GPLv2+
 Group: System Environment/Base
 Source: serefpolicy-%{version}.tgz
-patch0: policy-rhel-7.8-base.patch
-patch1: policy-rhel-7.8-contrib.patch
+patch0: policy-rhel-7.9-base.patch
+patch1: policy-rhel-7.9-contrib.patch
 Source1: modules-targeted-base.conf
 Source31: modules-targeted-contrib.conf
 Source2: booleans-targeted.conf
@@ -653,6 +653,42 @@ fi
 %endif
 
 %changelog
+* Mon Mar 23 2020 Zdenek Pytela <zpytela@redhat.com> - 3.13.1-267
+- Allow chronyd_t domain to exec shell
+Resolves: rhbz#1775573
+- Allow pmie daemon to send signal pcmd daemon
+Resolves: rhbz#1770123
+- Allow auditd poweroff or switch to single mode
+Resolves: rhbz#1780332
+
+* Wed Nov 06 2019 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-266
+- Dontaudit tmpreaper_t getting attributes from sysctl_type files
+Resolves: rhbz#1765063
+
+* Thu Oct 31 2019 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-265
+- Allow tmpreaper_t domain to getattr files labeled as mtrr_device_t
+Resolves: rhbz#1765063
+
+* Wed Oct 30 2019 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-264
+- Allow tmpwatch process labeled as tmpreaper_t domain to execute fuser command
+Resolves: rhbz#1765063
+
+* Wed Oct 30 2019 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-263
+- Update tmpreaper_t policy due to fuser command
+Resolves: rhbz#1765063
+
+* Fri Oct 25 2019 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-262
+- Allow tmpreaper_t domain to read all domains state
+Resolves: rhbz#1765063
+
+* Mon Oct 14 2019 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-261
+- Update sudo_role_template() to allow caller domain to read syslog pid files
+Resolves: rhbz#1651253
+
+* Fri Oct 11 2019 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-260
+- Allow sbd_t domain to check presence of processes labeled as cluster_t
+Resolves: rhbz#1753623
+
 * Wed Sep 25 2019 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-259
 - Allow ganesha_t domain to read system network state and connect to cyphesis_port_t
 Resolves: rhbz#1653857
