@@ -1,11 +1,11 @@
 # github repo with selinux-policy base sources
 %global git0 https://github.com/fedora-selinux/selinux-policy
-%global commit0 f9bc2a968b1527e2f2edeaa2551d86fd1bf771d7
+%global commit0 4724b0433c74e6bbffe5a09bb6e711bfe579decd
 %global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
 
 # github repo with selinux-policy contrib sources
 %global git1 https://github.com/fedora-selinux/selinux-policy-contrib
-%global commit1 9544da116dfcea27acf7dba8b91e9ffe01520eca
+%global commit1 13b432763e62dfe0a6ea8eda685581d7f8566fa0
 %global shortcommit1 %(c=%{commit1}; echo ${c:0:7})
 
 %define distro redhat
@@ -29,7 +29,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.14.3
-Release: 41%{?dist}.2
+Release: 41%{?dist}.4
 License: GPLv2+
 Source: %{git0}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
 Source29: %{git1}/archive/%{commit1}/%{name}-contrib-%{shortcommit1}.tar.gz
@@ -715,6 +715,14 @@ exit 0
 %endif
 
 %changelog
+* Thu May 14 2020 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-41.4
+- Allow gluster geo-replication in rsync mode
+Resolves: rhbz#1831109
+
+* Mon Apr 27 2020 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-41.3
+- Allow init_t set the nice level of all domains
+Resolves: rhbz#1827637
+
 * Thu Apr 16 2020 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-41.2
 - Allow glusterd synchronize between master and slave
 Resolves: rhbz#1824662
