@@ -20,7 +20,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.13.1
-Release: 266%{?dist}
+Release: 266%{?dist}.1
 License: GPLv2+
 Group: System Environment/Base
 Source: serefpolicy-%{version}.tgz
@@ -653,6 +653,10 @@ fi
 %endif
 
 %changelog
+* Fri May 15 2020 Zdenek Pytela <zpytela@redhat.com> - 3.13.1-266.1
+- Allow nagios_plugin_domain execute programs in bin directories
+Resolves: rhbz#1832219
+
 * Wed Nov 06 2019 Lukas Vrabec <lvrabec@redhat.com> - 3.13.1-266
 - Dontaudit tmpreaper_t getting attributes from sysctl_type files
 Resolves: rhbz#1765063
