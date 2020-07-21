@@ -1,6 +1,6 @@
 # github repo with selinux-policy base sources
 %global git0 https://github.com/fedora-selinux/selinux-policy
-%global commit0 4724b0433c74e6bbffe5a09bb6e711bfe579decd
+%global commit0 eda1016e80b0cf4f53511a6ed3ff9a5c993e8c2d
 %global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
 
 # github repo with selinux-policy contrib sources
@@ -29,7 +29,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.14.3
-Release: 41%{?dist}.4
+Release: 41%{?dist}.5
 License: GPLv2+
 Source: %{git0}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
 Source29: %{git1}/archive/%{commit1}/%{name}-contrib-%{shortcommit1}.tar.gz
@@ -715,6 +715,10 @@ exit 0
 %endif
 
 %changelog
+* Mon Jun 29 2020 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-41.5
+- Allow systemd-modules to load kernel modules
+Resolves: rhbz#1850953
+
 * Thu May 14 2020 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-41.4
 - Allow gluster geo-replication in rsync mode
 Resolves: rhbz#1831109
