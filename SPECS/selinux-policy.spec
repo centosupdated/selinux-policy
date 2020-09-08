@@ -1,6 +1,6 @@
 # github repo with selinux-policy base sources
 %global git0 https://github.com/fedora-selinux/selinux-policy
-%global commit0 eda1016e80b0cf4f53511a6ed3ff9a5c993e8c2d
+%global commit0 13935d5ca9a5c6d6a7d4a9688af0cc552c2b492d
 %global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
 
 # github repo with selinux-policy contrib sources
@@ -29,7 +29,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.14.3
-Release: 41%{?dist}.5
+Release: 41%{?dist}.6
 License: GPLv2+
 Source: %{git0}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
 Source29: %{git1}/archive/%{commit1}/%{name}-contrib-%{shortcommit1}.tar.gz
@@ -715,6 +715,12 @@ exit 0
 %endif
 
 %changelog
+* Thu Aug 06 2020 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-41.6
+- Label systemd-growfs and systemd-makefs as fsadm_exec_t
+Resolves: rhbz#1859162
+- Update xserver_rw_session macro
+Resolves: rhbz#1866362
+
 * Mon Jun 29 2020 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-41.5
 - Allow systemd-modules to load kernel modules
 Resolves: rhbz#1850953
