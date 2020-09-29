@@ -14209,7 +14209,7 @@ index 32e8265c2e..ffebaf512b 100644
 +    roleattribute $2 chronyc_roles;
  ')
 diff --git a/chronyd.te b/chronyd.te
-index e5b621c29c..1870a5c3da 100644
+index e5b621c29c..13fff22f47 100644
 --- a/chronyd.te
 +++ b/chronyd.te
 @@ -5,6 +5,9 @@ policy_module(chronyd, 1.2.0)
@@ -14287,7 +14287,7 @@ index e5b621c29c..1870a5c3da 100644
  
  corenet_all_recvfrom_unlabeled(chronyd_t)
  corenet_all_recvfrom_netlabel(chronyd_t)
-@@ -76,18 +106,86 @@ corenet_sendrecv_chronyd_server_packets(chronyd_t)
+@@ -76,18 +106,87 @@ corenet_sendrecv_chronyd_server_packets(chronyd_t)
  corenet_udp_bind_chronyd_port(chronyd_t)
  corenet_udp_sendrecv_chronyd_port(chronyd_t)
  
@@ -14302,6 +14302,7 @@ index e5b621c29c..1870a5c3da 100644
  auth_use_nsswitch(chronyd_t)
  
 +corecmd_exec_bin(chronyd_t)
++corecmd_exec_shell(chronyd_t)
 +
  logging_send_syslog_msg(chronyd_t)
  
@@ -40766,7 +40767,7 @@ index 0000000000..61f2003c8e
 +userdom_use_user_terminals(iotop_t)
 diff --git a/ipa.fc b/ipa.fc
 new file mode 100644
-index 0000000000..0fe7ec5974
+index 0000000000..4cd9ef1324
 --- /dev/null
 +++ b/ipa.fc
 @@ -0,0 +1,25 @@
@@ -40786,6 +40787,7 @@ index 0000000000..0fe7ec5974
 +/usr/libexec/ipa/com\.redhat\.idm\.trust-fetch-domains --   gen_context(system_u:object_r:ipa_helper_exec_t,s0)
 +/usr/libexec/ipa/oddjob/com\.redhat\.idm\.trust-fetch-domains  --  gen_context(system_u:object_r:ipa_helper_exec_t,s0)
 +/usr/libexec/ipa/oddjob/org\.freeipa\.server\.conncheck  --  gen_context(system_u:object_r:ipa_helper_exec_t,s0)
++/usr/libexec/ipa/oddjob/org\.freeipa\.server\.trust-enable-agent  --  gen_context(system_u:object_r:ipa_helper_exec_t,s0)
 +
 +/var/lib/ipa(/.*)?              gen_context(system_u:object_r:ipa_var_lib_t,s0)
 +
@@ -40794,7 +40796,6 @@ index 0000000000..0fe7ec5974
 +/var/log/ipareplica-conncheck.log.*	--	gen_context(system_u:object_r:ipa_log_t,s0)
 +
 +/var/run/ipa(/.*)?              gen_context(system_u:object_r:ipa_var_run_t,s0)
-+
 diff --git a/ipa.if b/ipa.if
 new file mode 100644
 index 0000000000..c54d3d4922
@@ -41096,10 +41097,10 @@ index 0000000000..c54d3d4922
 +')
 diff --git a/ipa.te b/ipa.te
 new file mode 100644
-index 0000000000..2e45bfd1f2
+index 0000000000..c2b0e4438d
 --- /dev/null
 +++ b/ipa.te
-@@ -0,0 +1,222 @@
+@@ -0,0 +1,230 @@
 +policy_module(ipa, 1.0.0)
 +
 +########################################
@@ -41219,6 +41220,9 @@ index 0000000000..2e45bfd1f2
 +
 +files_list_tmp(ipa_helper_t)
 +
++init_read_state(ipa_helper_t)
++init_stream_connect(ipa_helper_t)
++
 +ipa_manage_pid_files(ipa_helper_t)
 +ipa_read_lib(ipa_helper_t)
 +
@@ -41254,6 +41258,11 @@ index 0000000000..2e45bfd1f2
 +
 +optional_policy(`
 +    sssd_manage_lib_files(ipa_helper_t)
++    sssd_systemctl(ipa_helper_t)
++')
++
++optional_policy(`
++    systemd_config_generic_services(ipa_helper_t)
 +')
 +
 +########################################
@@ -71736,10 +71745,10 @@ index 0000000000..fa4cfaa88c
 Binary files /dev/null and b/pcp.pp differ
 diff --git a/pcp.te b/pcp.te
 new file mode 100644
-index 0000000000..89c3f11d8b
+index 0000000000..ba4aa47696
 --- /dev/null
 +++ b/pcp.te
-@@ -0,0 +1,316 @@
+@@ -0,0 +1,318 @@
 +policy_module(pcp, 1.0.0)
 +
 +########################################
@@ -71994,6 +72003,8 @@ index 0000000000..89c3f11d8b
 +allow pcp_pmie_t self:unix_dgram_socket { create_socket_perms sendto };
 +
 +allow pcp_pmie_t pcp_pmcd_t:unix_stream_socket connectto;
++
++allow pcp_pmie_t pcp_pmcd_t:process signal;
 +
 +kernel_read_system_state(pcp_pmie_t)
 +
@@ -92033,7 +92044,7 @@ index 6dbc905b33..42e4306c83 100644
 -	admin_pattern($1, rhsmcertd_lock_t)
  ')
 diff --git a/rhsmcertd.te b/rhsmcertd.te
-index d32e1a2796..a5ff1186dc 100644
+index d32e1a2796..12c6f61ad2 100644
 --- a/rhsmcertd.te
 +++ b/rhsmcertd.te
 @@ -18,30 +18,43 @@ logging_log_file(rhsmcertd_log_t)
@@ -92085,11 +92096,12 @@ index d32e1a2796..a5ff1186dc 100644
  manage_dirs_pattern(rhsmcertd_t, rhsmcertd_var_lib_t, rhsmcertd_var_lib_t)
  manage_files_pattern(rhsmcertd_t, rhsmcertd_var_lib_t, rhsmcertd_var_lib_t)
  
-@@ -50,25 +63,80 @@ manage_files_pattern(rhsmcertd_t, rhsmcertd_var_run_t, rhsmcertd_var_run_t)
+@@ -50,25 +63,82 @@ manage_files_pattern(rhsmcertd_t, rhsmcertd_var_run_t, rhsmcertd_var_run_t)
  files_pid_filetrans(rhsmcertd_t, rhsmcertd_var_run_t, { file dir })
  
  kernel_read_network_state(rhsmcertd_t)
 +kernel_read_net_sysctls(rhsmcertd_t)
++kernel_read_state(rhsmcertd_t)
  kernel_read_system_state(rhsmcertd_t)
 +kernel_read_sysctl(rhsmcertd_t)
 +kernel_signull(rhsmcertd_t)
@@ -92108,6 +92120,7 @@ index d32e1a2796..a5ff1186dc 100644
  dev_read_urand(rhsmcertd_t)
 +dev_read_raw_memory(rhsmcertd_t)
  
++domain_read_all_domains_state(rhsmcertd_t)
 +domain_signull_all_domains(rhsmcertd_t)
  files_list_tmp(rhsmcertd_t)
 -files_read_etc_files(rhsmcertd_t)
