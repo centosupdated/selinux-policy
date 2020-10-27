@@ -5,7 +5,7 @@
 
 # github repo with selinux-policy contrib sources
 %global git1 https://github.com/fedora-selinux/selinux-policy-contrib
-%global commit1 13b432763e62dfe0a6ea8eda685581d7f8566fa0
+%global commit1 78ae6747c0330040bda2829aac2e5be4bf921670
 %global shortcommit1 %(c=%{commit1}; echo ${c:0:7})
 
 %define distro redhat
@@ -29,7 +29,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.14.3
-Release: 41%{?dist}.6
+Release: 41%{?dist}.8
 License: GPLv2+
 Source: %{git0}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
 Source29: %{git1}/archive/%{commit1}/%{name}-contrib-%{shortcommit1}.tar.gz
@@ -715,6 +715,14 @@ exit 0
 %endif
 
 %changelog
+* Fri Oct 02 2020 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-41.8
+- Allow ptp4l_t sys_admin capability to run bpf programs
+Resolves: rhbz#1884267
+
+* Thu Oct 01 2020 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-41.7
+- Allow ptp4l_t create and use packet_socket sockets
+Resolves: rhbz#1884267
+
 * Thu Aug 06 2020 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-41.6
 - Label systemd-growfs and systemd-makefs as fsadm_exec_t
 Resolves: rhbz#1859162
