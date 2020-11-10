@@ -20,12 +20,14 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.13.1
-Release: 268%{?dist}
+Release: 268%{?dist}.2
 License: GPLv2+
 Group: System Environment/Base
 Source: serefpolicy-%{version}.tgz
 patch0: policy-rhel-7.9-base.patch
 patch1: policy-rhel-7.9-contrib.patch
+patch2: policy-rhel-7.9.z-base.patch
+patch3: policy-rhel-7.9.z-contrib.patch
 Source1: modules-targeted-base.conf
 Source31: modules-targeted-contrib.conf
 Source2: booleans-targeted.conf
@@ -340,9 +342,11 @@ Based off of reference policy: Checked out revision  2.20091117
 %prep 
 %setup -n serefpolicy-contrib-%{version} -q -b 29
 %patch1 -p1
+%patch3 -p1
 contrib_path=`pwd`
 %setup -n serefpolicy-%{version} -q
 %patch0 -p1
+%patch2 -p1
 refpolicy_path=`pwd`
 cp $contrib_path/* $refpolicy_path/policy/modules/contrib
 rm -rf $refpolicy_path/policy/modules/contrib/kubernetes.*
@@ -653,6 +657,18 @@ fi
 %endif
 
 %changelog
+* Thu Oct 29 2020 Zdenek Pytela <zpytela@redhat.com> - 3.13.1-268.2
+- Allow certmonger add new entries in a generic certificates directory
+Resolves: rhbz#1879496
+- Allow slapd add new entries in ldap certificates directory
+Resolves: rhbz#1879496
+- Add miscfiles_add_entry_generic_cert_dirs() interface
+Resolves: rhbz#1879496
+
+* Mon Sep 07 2020 Zdenek Pytela <zpytela@redhat.com> - 3.13.1-268.1
+- Allow ssh-keygen create file in /var/lib/glusterd
+Resolves: rhbz#1867995
+
 * Tue May 12 2020 Zdenek Pytela <zpytela@redhat.com> - 3.13.1-268
 - Allow rhsmd read process state of all domains and kernel threads
 Resolves: rhbz#1837461
