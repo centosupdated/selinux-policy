@@ -1,11 +1,11 @@
 # github repo with selinux-policy base sources
 %global git0 https://github.com/fedora-selinux/selinux-policy
-%global commit0 effdd23f8748163ce2be792f03a388847b14dcfd
+%global commit0 7216241330785c138778ad31a9871b7628ae127f
 %global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
 
 # github repo with selinux-policy contrib sources
 %global git1 https://github.com/fedora-selinux/selinux-policy-contrib
-%global commit1 e3c03e4dc77565c5377765b4ec52c17197e4a1f4
+%global commit1 63e387b4b66208466437d882df6f5d8f55bd8ba1
 %global shortcommit1 %(c=%{commit1}; echo ${c:0:7})
 
 %define distro redhat
@@ -29,7 +29,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.14.3
-Release: 57%{?dist}
+Release: 58%{?dist}
 License: GPLv2+
 Source: %{git0}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
 Source29: %{git1}/archive/%{commit1}/%{name}-contrib-%{shortcommit1}.tar.gz
@@ -715,6 +715,14 @@ exit 0
 %endif
 
 %changelog
+* Thu Dec  3 2020 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-58
+- Allow kexec manage generic tmp files
+Resolves: rhbz#1896424
+- Update systemd-sleep policy
+Resolves: rhbz#1850177
+- Add groupadd_t fowner capability
+Resolves: rhbz#1884179
+
 * Tue Nov 24 2020 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-57
 - Allow dovecot bind to smtp ports
 Resolves: rhbz#1881884
