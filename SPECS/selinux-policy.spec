@@ -1,6 +1,6 @@
 # github repo with selinux-policy base sources
 %global git0 https://github.com/fedora-selinux/selinux-policy
-%global commit0 db25c0eff1c59aff96dd7d14e5d3043dae2aee9e
+%global commit0 748d9ca44108a85647fa3ce0d2041be22a5f1206
 %global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
 
 # github repo with selinux-policy contrib sources
@@ -29,7 +29,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.14.3
-Release: 54%{?dist}
+Release: 54%{?dist}.2
 License: GPLv2+
 Source: %{git0}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
 Source29: %{git1}/archive/%{commit1}/%{name}-contrib-%{shortcommit1}.tar.gz
@@ -715,6 +715,16 @@ exit 0
 %endif
 
 %changelog
+* Mon Dec  7 19:32:27 CET 2020 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-54.2
+- Update systemd-sleep policy
+Resolves: rhbz#1890884
+
+* Tue Oct 27 2020 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-54.1
+- Add fstools_rw_swap_files() interface
+Resolves: rhbz#1890884
+- Confine systemd-sleep service
+Resolves: rhbz#1890884
+
 * Thu Sep 17 2020 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-54
 - Allow plymouth sys_chroot capability
 Resolves: rhbz#1869814
