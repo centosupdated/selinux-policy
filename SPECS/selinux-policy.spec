@@ -29,7 +29,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.14.3
-Release: 65%{?dist}
+Release: 66%{?dist}
 License: GPLv2+
 Source: %{git0}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
 Source29: %{git1}/archive/%{commit1}/%{name}-contrib-%{shortcommit1}.tar.gz
@@ -71,6 +71,8 @@ Source35: container-selinux.tgz
 #Source101: selinux-factory-reset@.service
 # Provide rpm macros for packages installing SELinux modules
 Source102: rpm.macros
+
+Patch0:    systemd-247-policy.patch
 
 Url: %{git0}
 BuildArch: noarch
@@ -348,7 +350,7 @@ mkdir -p %{buildroot}/%{_libexecdir}/selinux/ \
 %setup -n %{name}-contrib-%{commit1} -q -b 29
 tar -xf %{SOURCE35}
 contrib_path=`pwd`
-%setup -n %{name}-%{commit0} -q
+%autosetup -n %{name}-%{commit0} -p1
 refpolicy_path=`pwd`
 cp $contrib_path/* $refpolicy_path/policy/modules/contrib
 
@@ -715,6 +717,9 @@ exit 0
 %endif
 
 %changelog
+* Fri Feb 26 2021 Davide Cavalca <dcavalca@fb.com> 3.14.3-66
+- Add policy tweaks for to make systemd 247 work in enforcing mode
+
 * Mon Feb 22 2021 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-65
 - Relabel /usr/sbin/charon-systemd as ipsec_exec_t
 Resolves: rhbz#1889542
