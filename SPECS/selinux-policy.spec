@@ -1,11 +1,11 @@
 # github repo with selinux-policy base sources
 %global git0 https://github.com/fedora-selinux/selinux-policy
-%global commit0 33fd4847deb2522105cfba82da5efb707025934c
+%global commit0 f03e96be44ed92351de89ee0fa275391dbeaf3ea
 %global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
 
 # github repo with selinux-policy contrib sources
 %global git1 https://github.com/fedora-selinux/selinux-policy-contrib
-%global commit1 4beb213356f6020d4ea6635dda6842cef88fb357
+%global commit1 5a34aedf6563624d8543cbc708ba2a29be508872
 %global shortcommit1 %(c=%{commit1}; echo ${c:0:7})
 
 %define distro redhat
@@ -29,7 +29,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.14.3
-Release: 65%{?dist}
+Release: 66%{?dist}
 License: GPLv2+
 Source: %{git0}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
 Source29: %{git1}/archive/%{commit1}/%{name}-contrib-%{shortcommit1}.tar.gz
@@ -715,6 +715,10 @@ exit 0
 %endif
 
 %changelog
+* Thu Mar 04 2021 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-66
+- Disallow user_t run su/sudo and staff_t run su
+Resolves: rhbz#1907517
+
 * Mon Feb 22 2021 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-65
 - Relabel /usr/sbin/charon-systemd as ipsec_exec_t
 Resolves: rhbz#1889542
