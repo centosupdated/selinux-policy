@@ -1,6 +1,6 @@
 # github repo with selinux-policy base sources
 %global git0 https://github.com/fedora-selinux/selinux-policy
-%global commit0 f03e96be44ed92351de89ee0fa275391dbeaf3ea
+%global commit0 55f4df96a3aff2ed1791e428385e1967856eed49
 %global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
 
 # github repo with selinux-policy contrib sources
@@ -29,7 +29,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.14.3
-Release: 66%{?dist}
+Release: 67%{?dist}
 License: GPLv2+
 Source: %{git0}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
 Source29: %{git1}/archive/%{commit1}/%{name}-contrib-%{shortcommit1}.tar.gz
@@ -715,6 +715,10 @@ exit 0
 %endif
 
 %changelog
+* Mon Mar 15 2021 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-67
+- Allow systemd the audit_control capability conditionally
+Resolves: rhbz#1861771
+
 * Thu Mar 04 2021 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-66
 - Disallow user_t run su/sudo and staff_t run su
 Resolves: rhbz#1907517
