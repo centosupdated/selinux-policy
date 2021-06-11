@@ -1,11 +1,11 @@
 # github repo with selinux-policy base sources
 %global git0 https://github.com/fedora-selinux/selinux-policy
-%global commit0 61eb71715d2d2f260402c03730245b965a660c23
+%global commit0 19769ed88ef78eb60160d3047bb8e3d8be24bbab
 %global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
 
 # github repo with selinux-policy contrib sources
 %global git1 https://github.com/fedora-selinux/selinux-policy-contrib
-%global commit1 b05e8b2ba33639b2e8e26ae4e8b25f497bdb4e5e
+%global commit1 b9c6eb1ef235cf77bdd1565dd0ab3bcedbd38108
 %global shortcommit1 %(c=%{commit1}; echo ${c:0:7})
 
 %define distro redhat
@@ -29,7 +29,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.14.3
-Release: 69%{?dist}
+Release: 70%{?dist}
 License: GPLv2+
 Source: %{git0}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
 Source29: %{git1}/archive/%{commit1}/%{name}-contrib-%{shortcommit1}.tar.gz
@@ -715,6 +715,26 @@ exit 0
 %endif
 
 %changelog
+* Wed Jun 09 2021 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-70
+- Allow using opencryptoki for ipsec
+Resolves: rhbz#1894132
+- Remove all kernel_getattr_proc() interface calls
+Resolves: rhbz#1967125
+- Allow domain stat /proc filesystem
+Resolves: rhbz#1967125
+- Allow pkcs-slotd create and use netlink_kobject_uevent_socket
+Resolves: rhbz#1969725
+- Label var.lib.opencryptoki.* files and create pkcs_tmpfs_filetrans()
+Resolves: rhbz#1894132
+- Allow using opencryptoki for certmonger
+Resolves: rhbz#1894132
+- install_t: Allow NoNewPriv transition from systemd
+Resolves: rhbz#1955547
+- Remove all kernel_getattr_proc() interface calls
+Resolves: rhbz#1967125
+- Allow httpd_sys_script_t read, write, and map hugetlbfs files
+Resolves: rhbz#1966133
+
 * Wed Jun 02 2021 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-69
 - Add /var/usrlocal equivalency rule
 Resolves: rhbz#1943381
