@@ -1,11 +1,11 @@
 # github repo with selinux-policy base sources
 %global git0 https://github.com/fedora-selinux/selinux-policy
-%global commit0 19769ed88ef78eb60160d3047bb8e3d8be24bbab
+%global commit0 8e9332098553984c6c21948019c82aed13bbd572
 %global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
 
 # github repo with selinux-policy contrib sources
 %global git1 https://github.com/fedora-selinux/selinux-policy-contrib
-%global commit1 b9c6eb1ef235cf77bdd1565dd0ab3bcedbd38108
+%global commit1 1ef4c53e1475b95ddfc146a0d0fd5b096c5a1d7b
 %global shortcommit1 %(c=%{commit1}; echo ${c:0:7})
 
 %define distro redhat
@@ -29,7 +29,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.14.3
-Release: 70%{?dist}
+Release: 71%{?dist}
 License: GPLv2+
 Source: %{git0}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
 Source29: %{git1}/archive/%{commit1}/%{name}-contrib-%{shortcommit1}.tar.gz
@@ -715,6 +715,16 @@ exit 0
 %endif
 
 %changelog
+* Tue Jun 15 2021 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-71
+- Allow nmap create and use rdma socket
+Resolves: rhbz#1844530
+- Label /.k5identity file allow read of this file to rpc.gssd
+Resolves: rhbz#1951093
+- Label /var/lib/kdump with kdump_var_lib_t
+Resolves: rhbz#1965985
+- Label /run/libvirt/common with virt_common_var_run_t
+Resolves: rhbz#1966842
+
 * Wed Jun 09 2021 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-70
 - Allow using opencryptoki for ipsec
 Resolves: rhbz#1894132
