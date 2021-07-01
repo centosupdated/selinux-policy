@@ -1,11 +1,11 @@
 # github repo with selinux-policy base sources
 %global git0 https://github.com/fedora-selinux/selinux-policy
-%global commit0 8e9332098553984c6c21948019c82aed13bbd572
+%global commit0 37ca182df71de078e091e4bc1bfe11ebaee503f0
 %global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
 
 # github repo with selinux-policy contrib sources
 %global git1 https://github.com/fedora-selinux/selinux-policy-contrib
-%global commit1 1ef4c53e1475b95ddfc146a0d0fd5b096c5a1d7b
+%global commit1 edff20caf7143e846bc2e50266ffd99d4dc859d3
 %global shortcommit1 %(c=%{commit1}; echo ${c:0:7})
 
 %define distro redhat
@@ -29,7 +29,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.14.3
-Release: 71%{?dist}
+Release: 72%{?dist}
 License: GPLv2+
 Source: %{git0}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
 Source29: %{git1}/archive/%{commit1}/%{name}-contrib-%{shortcommit1}.tar.gz
@@ -715,6 +715,26 @@ exit 0
 %endif
 
 %changelog
+* Tue Jun 29 2021 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-72
+- Allow systemd-sleep get attributes of fixed disk device nodes
+Resolves: rhbz#1931460
+- Allow systemd-sleep create hardware state information files
+Resolves: rhbz#1968610
+- virtiofs supports Xattrs and SELinux
+Resolves: rhbz#1899703
+- Label 4460/tcp port as ntske_port_t
+Resolves: rhbz#1961207
+- Add the miscfiles_map_generic_certs macro to the sysnet_dns_name_resolve macro.
+Resolves: rhbz#1961207
+- Allow chronyd_t to accept and make NTS-KE connections
+Resolves: rhbz#1961207
+- Dontaudit NetworkManager write to initrc_tmp_t pipes
+Resolves: rhbz#1963162
+- Allow logrotate rotate container log files
+Resolves: rhbz#1892170
+- Allow rhsmd read process state of all domains and kernel threads
+Resolves: rhbz#1878020
+
 * Tue Jun 15 2021 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-71
 - Allow nmap create and use rdma socket
 Resolves: rhbz#1844530
