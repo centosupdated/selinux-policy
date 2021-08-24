@@ -1,11 +1,11 @@
 # github repo with selinux-policy base sources
 %global git0 https://github.com/fedora-selinux/selinux-policy
-%global commit0 93ca24a255e1d6e6f1b7fe46bec93eb76b4bd8df
+%global commit0 b422cb99c935d1409cccb7448fdad92ff08cb0a6
 %global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
 
 # github repo with selinux-policy contrib sources
 %global git1 https://github.com/fedora-selinux/selinux-policy-contrib
-%global commit1 9d51d067411e272b0f9bf8a7b98da35b6937ca3f
+%global commit1 5fa0471a9428d7dbd65139e3f85e66e81f4aa27c
 %global shortcommit1 %(c=%{commit1}; echo ${c:0:7})
 
 %define distro redhat
@@ -29,7 +29,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.14.3
-Release: 76%{?dist}
+Release: 77%{?dist}
 License: GPLv2+
 Source: %{git0}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
 Source29: %{git1}/archive/%{commit1}/%{name}-contrib-%{shortcommit1}.tar.gz
@@ -715,6 +715,18 @@ exit 0
 %endif
 
 %changelog
+* Thu Aug 12 2021 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-77
+- Revert "update libs_filetrans_named_content() to have support for /usr/lib/debug directory"
+Resolves: rhbz#1887739
+- Allow sysadm to read/write scsi files and manage shadow
+Resolves: rhbz#1956302
+- Allow rhsmcertd execute gpg
+Resolves: rhbz#1887572
+- Allow lldpad send to kdump over a unix dgram socket
+Resolves: rhbz#1979121
+- Remove glusterd SELinux module from distribution policy
+Resolves: rhbz#1816718
+
 * Tue Aug 10 2021 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-76
 - Allow login_userdomain read and map /var/lib/systemd files
 Resolves: rhbz#1965251
