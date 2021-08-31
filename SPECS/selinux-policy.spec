@@ -1,11 +1,11 @@
 # github repo with selinux-policy base sources
 %global git0 https://github.com/fedora-selinux/selinux-policy
-%global commit0 48e6bd17b23e4dc87167a0060965fe8e0fadae4f
+%global commit0 8f56f631a921d043bc8176f7c64a38cd77b48f66
 %global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
 
 # github repo with selinux-policy contrib sources
 %global git1 https://github.com/fedora-selinux/selinux-policy-contrib
-%global commit1 64f9284bc5c3b2ad3e9e56fac9f2daf8da75b58f
+%global commit1 2a53cd02bd0d06568ecc549b15321f658d00babd
 %global shortcommit1 %(c=%{commit1}; echo ${c:0:7})
 
 %define distro redhat
@@ -29,7 +29,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.14.3
-Release: 78%{?dist}
+Release: 79%{?dist}
 License: GPLv2+
 Source: %{git0}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
 Source29: %{git1}/archive/%{commit1}/%{name}-contrib-%{shortcommit1}.tar.gz
@@ -715,6 +715,18 @@ exit 0
 %endif
 
 %changelog
+* Fri Aug 27 2021 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-79
+- Introduce xdm_manage_bootloader booelan
+Resolves: rhbz#1994096
+- Rename samba_exec() to samba_exec_net()
+Resolves: rhbz#1855215
+- Allow sssd to set samba setting
+Resolves: rhbz#1855215
+- Allow dirsrv read slapd tmpfs files
+Resolves: rhbz#1843238
+- Allow rhsmcertd to create cache file in /var/cache/cloud-what
+Resolves: rhbz#1994718
+
 * Wed Aug 25 2021 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-78
 - Label /usr/bin/Xwayland with xserver_exec_t
 Resolves: rhbz#1984584
