@@ -1,6 +1,6 @@
 # github repo with selinux-policy sources
 %global giturl https://github.com/fedora-selinux/selinux-policy
-%global commit 442902f5605db078a727fe3fad4fb4693a32cad5
+%global commit 0b4c1a7aa0be1129efd7e7749100734416a3a10d
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 %define distro redhat
@@ -23,7 +23,7 @@
 %define CHECKPOLICYVER 3.2
 Summary: SELinux policy configuration
 Name: selinux-policy
-Version: 34.1.18
+Version: 34.1.20
 Release: 1%{?dist}
 License: GPLv2+
 Source: %{giturl}/archive/%{commit}/%{name}-%{shortcommit}.tar.gz
@@ -792,6 +792,50 @@ exit 0
 %endif
 
 %changelog
+* Wed Dec 15 2021 Zdenek Pytela <zpytela@redhat.com> - 34.1.20-1
+- Allow dnsmasq watch /etc/dnsmasq.d directories
+Resolves: rhbz#2029866
+- Label /usr/lib/pcs/pcs_snmp_agent with cluster_exec_t
+Resolves: rhbz#2029316
+- Allow lldpd use an snmp subagent over a tcp socket
+Resolves: rhbz#2028561
+- Allow smbcontrol use additional socket types
+Resolves: rhbz#2027751
+- Add write permisson to userfaultfd_anon_inode_perms
+Resolves: rhbz#2027660
+- Allow xdm_t watch generic directories in /lib
+Resolves: rhbz#1960010
+- Allow xdm_t watch fonts directories
+Resolves: rhbz#1960010
+- Label /dev/ngXnY and /dev/nvme-subsysX with fixed_disk_device_t
+Resolves: rhbz#2027994
+- Add hwtracing_device_t type for hardware-level tracing and debugging
+Resolves: rhbz#2029392
+- Change dev_getattr_infiniband_dev() to use getattr_chr_files_pattern()
+Resolves: rhbz#2028791
+- Allow arpwatch get attributes of infiniband_device_t devices
+Resolves: rhbz#2028791
+- Allow tcpdump and nmap get attributes of infiniband_device_t
+Resolves: rhbz#2028791
+
+* Mon Nov 29 2021 Zdenek Pytela <zpytela@redhat.com> - 34.1.19-1
+- Allow redis get attributes of filesystems with extended attributes
+Resolves: rhbz#2014611
+- Allow dirsrv read slapd tmpfs files
+Resolves: rhbz#2015928
+- Revert "Label /dev/shm/dirsrv/ with dirsrv_tmpfs_t label"
+Resolves: rhbz#2015928
+- Allow login_userdomain open/read/map system journal
+Resolves: rhbz#2017838
+- Allow login_userdomain read and map /var/lib/systemd files
+Resolves: rhbz#2017838
+- Allow nftables read NetworkManager unnamed pipes
+Resolves: rhbz#2023456
+- Allow xdm watch generic directories in /var/lib
+Resolves: rhbz#1960010
+- Allow xdm_t watch generic pid directories
+Resolves: rhbz#1960010
+
 * Mon Nov 01 2021 Zdenek Pytela <zpytela@redhat.com> - 34.1.18-1
 - Allow fetchmail search cgroup directories
 Resolves: rhbz#2015118
