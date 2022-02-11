@@ -1,11 +1,11 @@
 # github repo with selinux-policy base sources
 %global git0 https://github.com/fedora-selinux/selinux-policy
-%global commit0 4411b2b18c4ab2fa9da59ff1a982e08b96d179cb
+%global commit0 7b59b17d712873fda65ab6ec0af6d0a50a73bfb3
 %global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
 
 # github repo with selinux-policy contrib sources
 %global git1 https://github.com/fedora-selinux/selinux-policy-contrib
-%global commit1 b63613a565d84edf3d70d093df15a98a832219fa
+%global commit1 20742bba8863f0b35225d13dfee86639eb3ffbbd
 %global shortcommit1 %(c=%{commit1}; echo ${c:0:7})
 
 %define distro redhat
@@ -29,7 +29,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.14.3
-Release: 89%{?dist}
+Release: 91%{?dist}
 License: GPLv2+
 Source: %{git0}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
 Source29: %{git1}/archive/%{commit1}/%{name}-contrib-%{shortcommit1}.tar.gz
@@ -716,6 +716,40 @@ exit 0
 %endif
 
 %changelog
+* Wed Feb 09 2022 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-91
+- Allow NetworkManager-dispatcher dbus chat with NetworkManager
+Resolves: rhbz#1989070
+
+* Fri Feb 04 2022 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-90
+- Fix badly indented used interfaces
+Resolves: rhbz#2030156
+- Allow domain transition to sssd_t 1/2
+Resolves: rhbz#2022690
+- Allow confined users to use kinit,klist and etc.
+Resolves: rhbz#2026598
+- Allow login_userdomain open/read/map system journal
+Resolves: rhbz#2046481
+- Allow init read stratis data symlinks 2/2
+Resolves: rhbz#2048514
+- Label new utility of NetworkManager nm-priv-helper
+Resolves: rhbz#1986076
+- Label NetworkManager-dispatcher service with separate context
+Resolves: rhbz#1989070
+- Allow domtrans to sssd_t and role access to sssd
+Resolves: rhbz#2030156
+- Creating interface sssd_run_sssd()
+Resolves: rhbz#2030156
+- Allow domain transition to sssd_t 2/2
+Resolves: rhbz#2022690
+- Allow timedatex dbus chat with xdm
+Resolves: rhbz#2040214
+- Associate stratisd_data_t with device filesystem
+Resolves: rhbz#2048514
+- Allow init read stratis data symlinks 1/2
+Resolves: rhbz#2048514
+- Allow rhsmcertd create rpm hawkey logs with correct label
+Resolves: rhbz#1949871
+
 * Wed Jan 26 2022 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-89
 - Allow NetworkManager talk with unconfined user over unix domain dgram socket
 Resolves: rhbz#2044048
