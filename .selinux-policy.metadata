@@ -1,3 +1,3 @@
-e531ed72bd4055f40cb0152b1f81842c96af37c5 SOURCES/container-selinux.tgz
-26b6cee1e1baf47309bfc5055781869abb589a2d SOURCES/selinux-policy-642155b.tar.gz
-17a4e399dbf5dd7266a5bf3904aad633e3889351 SOURCES/selinux-policy-contrib-0e4a7a0.tar.gz
+5b3ea2de327ac5aea47d9194afddfb80d128cf8a SOURCES/container-selinux.tgz
+63370b22c1c8e54e56b2636c09d124754cb0f2d4 SOURCES/selinux-policy-ab10edf.tar.gz
+4f96294698bdc5bffec25fdaf138bc99cf17ae55 SOURCES/selinux-policy-contrib-422a80e.tar.gz

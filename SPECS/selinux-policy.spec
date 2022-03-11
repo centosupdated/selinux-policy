@@ -1,11 +1,11 @@
 # github repo with selinux-policy base sources
 %global git0 https://github.com/fedora-selinux/selinux-policy
-%global commit0 642155b226a48d3edbdc1a13fb9a9fece74140f7
+%global commit0 ab10edf9d09f671f038fbc4446ddc7d8ceb1a266
 %global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
 
 # github repo with selinux-policy contrib sources
 %global git1 https://github.com/fedora-selinux/selinux-policy-contrib
-%global commit1 0e4a7a0e5879fd49a239fb71e000c4967fe98eca
+%global commit1 422a80eb3fdf133d1b51b603c574a6da854d6906
 %global shortcommit1 %(c=%{commit1}; echo ${c:0:7})
 
 %define distro redhat
@@ -29,7 +29,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.14.3
-Release: 93%{?dist}
+Release: 94%{?dist}
 License: GPLv2+
 Source: %{git0}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
 Source29: %{git1}/archive/%{commit1}/%{name}-contrib-%{shortcommit1}.tar.gz
@@ -717,6 +717,11 @@ exit 0
 %endif
 
 %changelog
+* Thu Mar 10 2022 Nikola Knazekova nknazeko@redhat.com - 3.14.3-94
+- Allow chronyd send a message to sosreport over datagram socket
+- Allow systemd-logind dbus chat with sosreport
+Resolves: rhbz#1949493
+
 * Thu Feb 24 2022 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-93
 - Allow systemd-networkd dbus chat with sosreport
 Resolves: rhbz#1949493
