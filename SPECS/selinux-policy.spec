@@ -5,7 +5,7 @@
 
 # github repo with selinux-policy contrib sources
 %global git1 https://github.com/fedora-selinux/selinux-policy-contrib
-%global commit1 422a80eb3fdf133d1b51b603c574a6da854d6906
+%global commit1 191fa35ac243f8f3f1db0a9e95c77b6e308a16e9
 %global shortcommit1 %(c=%{commit1}; echo ${c:0:7})
 
 %define distro redhat
@@ -29,7 +29,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.14.3
-Release: 94%{?dist}
+Release: 95%{?dist}
 License: GPLv2+
 Source: %{git0}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
 Source29: %{git1}/archive/%{commit1}/%{name}-contrib-%{shortcommit1}.tar.gz
@@ -717,6 +717,10 @@ exit 0
 %endif
 
 %changelog
+* Thu Mar 24 2022 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-95
+- Allow hostapd talk with unconfined user over unix domain dgram socket
+Resolves: rhbz#2064284
+
 * Thu Mar 10 2022 Nikola Knazekova nknazeko@redhat.com - 3.14.3-94
 - Allow chronyd send a message to sosreport over datagram socket
 - Allow systemd-logind dbus chat with sosreport
