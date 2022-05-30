@@ -1,11 +1,11 @@
 # github repo with selinux-policy base sources
 %global git0 https://github.com/fedora-selinux/selinux-policy
-%global commit0 b92822db985551bd39933aaf416ec81990eb1c22
+%global commit0 60e77743f2ecbdf6d335d7c8b5ffea0548efe1a9
 %global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
 
 # github repo with selinux-policy contrib sources
 %global git1 https://github.com/fedora-selinux/selinux-policy-contrib
-%global commit1 cb79cd74e8079563ff13f8e7c0f8d82247a9cb65
+%global commit1 da7635b2f0135e72738b955e33e661e710124ec5
 %global shortcommit1 %(c=%{commit1}; echo ${c:0:7})
 
 %define distro redhat
@@ -29,7 +29,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.14.3
-Release: 98%{?dist}
+Release: 99%{?dist}
 License: GPLv2+
 Source: %{git0}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
 Source29: %{git1}/archive/%{commit1}/%{name}-contrib-%{shortcommit1}.tar.gz
@@ -717,6 +717,28 @@ exit 0
 %endif
 
 %changelog
+* Mon May 23 2022 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-99
+- Allow ifconfig_t domain to manage vmware logs
+Resolves: rhbz#1721943
+- Allow insights-client manage gpg admin home content
+Resolves: rhbz#2060834
+- Add the gpg_manage_admin_home_content() interface
+Resolves: rhbz#2060834
+- Label /var/cache/insights with insights_client_cache_t
+Resolves: rhbz#2063195
+- Allow insights-client search gconf homedir
+Resolves: rhbz#2087069
+- Allow insights-client create and use unix_dgram_socket
+Resolves: rhbz#2087069
+- Label more vdsm utils with virtd_exec_t
+Resolves: rhbz#2063871
+- Label /usr/libexec/vdsm/supervdsmd and vdsmd with virtd_exec_t
+Resolves: rhbz#2063871
+- Allow sblim-gatherd the kill capability
+Resolves: rhbz#2082677
+- Allow privoxy execmem
+Resolves: rhbz#2083940
+
 * Wed May 04 2022 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-98
 - Allow sysadm user execute init scripts with a transition
 Resolves: rhbz#2039662
