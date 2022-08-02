@@ -5,7 +5,7 @@
 
 # github repo with selinux-policy contrib sources
 %global git1 https://github.com/fedora-selinux/selinux-policy-contrib
-%global commit1 cd13e4d375d95fcb472eec6692f7b1b372f4e804
+%global commit1 9a640cbb8b5658648b4866dc968acdd34de71bc8
 %global shortcommit1 %(c=%{commit1}; echo ${c:0:7})
 
 %define distro redhat
@@ -29,7 +29,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.14.3
-Release: 104%{?dist}
+Release: 105%{?dist}
 License: GPLv2+
 Source: %{git0}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
 Source29: %{git1}/archive/%{commit1}/%{name}-contrib-%{shortcommit1}.tar.gz
@@ -717,6 +717,16 @@ exit 0
 %endif
 
 %changelog
+* Fri Jul 29 2022 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-105
+- Do not call systemd_userdbd_stream_connect() for winbind-rpcd
+Resolves: rhbz#2108383
+- Update winbind_rpcd_t
+Resolves: rhbz#2108383
+- Allow irqbalance file transition for pid sock_files and directories
+Resolves: rhbz#2111916
+- Update irqbalance runtime directory file context
+Resolves: rhbz#2111916
+
 * Tue Jun 28 2022 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-104
 - Update samba-dcerpcd policy for kerberos usage 2
 Resolves: rhbz#2096825
