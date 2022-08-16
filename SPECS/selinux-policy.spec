@@ -5,7 +5,7 @@
 
 # github repo with selinux-policy contrib sources
 %global git1 https://github.com/fedora-selinux/selinux-policy-contrib
-%global commit1 9a640cbb8b5658648b4866dc968acdd34de71bc8
+%global commit1 49d512d4d8f17250aaf5524bdfea85180c6dbe56
 %global shortcommit1 %(c=%{commit1}; echo ${c:0:7})
 
 %define distro redhat
@@ -29,7 +29,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.14.3
-Release: 105%{?dist}
+Release: 106%{?dist}
 License: GPLv2+
 Source: %{git0}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
 Source29: %{git1}/archive/%{commit1}/%{name}-contrib-%{shortcommit1}.tar.gz
@@ -717,6 +717,26 @@ exit 0
 %endif
 
 %changelog
+* Wed Aug 10 2022 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-106
+- Allow networkmanager to signal unconfined process
+Resolves: rhbz#1918148
+- Allow sa-update to get init status and start systemd files
+Resolves: rhbz#2011239
+- Allow samba-bgqd get a printer list
+Resolves: rhbz#2114737
+- Allow insights-client rpm named file transitions
+Resolves: rhbz#2104913
+- Add /var/tmp/insights-archive to insights_client_filetrans_named_content
+Resolves: rhbz#2104913
+- Use insights_client_filetrans_named_content
+Resolves: rhbz#2104913
+- Make default file context match with named transitions
+Resolves: rhbz#2104913
+- Allow rhsmcertd to read insights config files
+Resolves: rhbz#2104913
+- Label /etc/insights-client/machine-id
+Resolves: rhbz#2104913
+
 * Fri Jul 29 2022 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-105
 - Do not call systemd_userdbd_stream_connect() for winbind-rpcd
 Resolves: rhbz#2108383
