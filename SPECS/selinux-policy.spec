@@ -1,11 +1,11 @@
 # github repo with selinux-policy base sources
 %global git0 https://github.com/fedora-selinux/selinux-policy
-%global commit0 76d3f46c6576aa301aef3702c1c30739f506691f
+%global commit0 cc2eddb61e0f14acf9b54f19cfb0d157b3f6025b
 %global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
 
 # github repo with selinux-policy contrib sources
 %global git1 https://github.com/fedora-selinux/selinux-policy-contrib
-%global commit1 f71a76424ebaf8e8af3896bc758cfe10b9102892
+%global commit1 425f6638e4f6a8b26439fa838a6ddc3e4a85e535
 %global shortcommit1 %(c=%{commit1}; echo ${c:0:7})
 
 %define distro redhat
@@ -29,7 +29,7 @@
 Summary: SELinux policy configuration
 Name: selinux-policy
 Version: 3.14.3
-Release: 108%{?dist}
+Release: 109%{?dist}
 License: GPLv2+
 Source: %{git0}/archive/%{commit0}/%{name}-%{shortcommit0}.tar.gz
 Source29: %{git1}/archive/%{commit1}/%{name}-contrib-%{shortcommit1}.tar.gz
@@ -717,6 +717,28 @@ exit 0
 %endif
 
 %changelog
+* Wed Oct 12 2022 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-109
+- Add the files_map_read_etc_files() interface
+Resolves: rhbz#2132230
+- Allow insights-client manage samba var dirs
+Resolves: rhbz#2132230
+- Allow insights-client send null signal to rpm and system cronjob
+Resolves: rhbz#2132230
+- Update rhcd policy for executing additional commands 4
+Resolves: rhbz#2132230
+- Allow insights-client connect to postgresql with a unix socket
+Resolves: rhbz#2132230
+- Allow insights-client domtrans on unix_chkpwd execution
+Resolves: rhbz#2132230
+- Add file context entries for insights-client and rhc
+Resolves: rhbz#2132230
+- Allow snmpd_t domain to trace processes in user namespace
+Resolves: rhbz#2121084
+- Allow sbd the sys_ptrace capability
+Resolves: rhbz#2124552
+- Allow pulseaudio create gnome content (~/.config)
+Resolves: rhbz#2124387
+
 * Thu Sep 08 2022 Zdenek Pytela <zpytela@redhat.com> - 3.14.3-108
 - Allow unconfined_service_t insights client content filetrans
 Resolves: rhbz#2119507
